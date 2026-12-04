@@ -1,12 +1,98 @@
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# IDEs and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==========================================
 # Raw datasets: download locally, do not commit
-data/raw/chordonomicon/
+# ==========================================
+data/raw/
 *.csv
 *.parquet
 
-data/raw/irealpro/
-*.csv
-*.parquet
+# ==========================================
+# Interim and processed data
+# ==========================================
+data/interim/
+data/processed/
 
-# Keep small, intentional processed artifacts if needed
-!data/processed/transition_matrix.csv
-!data/processed/chord_vocabulary.json
+# ==========================================
+# Vocabulary and transition matrix
+# ==========================================
+data/vocab/
+
+# ==========================================
+# Human feedback collected through Streamlit
+# ==========================================
+data/feedback/
+
+# ==========================================
+# Model checkpoints and training outputs
+# ==========================================
+models/
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.safetensors
+
+# ==========================================
+# Generated MIDI files
+# ==========================================
+outputs/midi/
+*.mid
+*.midi
+
+# ==========================================
+# Figures and evaluation outputs
+# ==========================================
+outputs/figures/
+outputs/evaluation/
+
+# ==========================================
+# Streamlit and local secrets
+# ==========================================
+.streamlit/secrets.toml
+.env
+.env.*
+
+# ==========================================
+# Logs
+# ==========================================
+logs/
+*.log
+
+# ==========================================
+# Keep empty project folders in Git
+# ==========================================
+!**/.gitkeep
