@@ -1,0 +1,127 @@
+# Project configuration for Chord Progression Generation with RLHF
+#
+# This file centralises the main paths, data-processing settings, model
+# hyperparameters, RLHF settings, MIDI rendering options, and evaluation
+# settings used throughout the project.
+
+paths:
+  # Raw and processed data
+  raw_data: "data/raw/chordonomicon.csv"
+  processed_data: "data/processed/chordonomicon_clean.csv"
+
+  # Train, validation, and test splits
+  train_data: "data/processed/train.csv"
+  validation_data: "data/processed/validation.csv"
+  test_data: "data/processed/test.csv"
+
+  # Chord vocabulary
+  vocabulary: "data/vocab/chord_vocabulary.json"
+
+  # Model checkpoints
+  baseline_checkpoint: "models/baseline/baseline_model.pt"
+  reward_model_checkpoint: "models/reward/reward_model.pt"
+  policy_checkpoint: "models/rlhf/policy_model.pt"
+
+  # Human feedback files
+  feedback_progressions: "data/feedback/generated_progressions.csv"
+  feedback_ratings: "data/feedback/user_ratings.csv"
+
+  # Generated MIDI files
+  midi_output: "data/midi"
+
+  # Evaluation outputs
+  evaluation_output: "outputs/evaluation"
+
+data:
+  # Column containing the chord progression
+  progression_column: "progression"
+
+  # Column used to create genre-based train/validation/test splits
+  genre_column: "main_genre"
+
+  # Maximum number of chords retained per progression
+  max_progression_length: 16
+
+  # Minimum number of chords required for a progression to be used
+  min_progression_length: 2
+
+  # Random seed for reproducible data splitting
+  seed: 42
+
+  # Train, validation, and test proportions
+  train_fraction: 0.8
+  validation_fraction: 0.1
+  test_fraction: 0.1
+
+vocabulary:
+  # Special tokens included in the chord vocabulary
+  pad_token: "<PAD>"
+  unknown_token: "<UNK>"
+  start_token: "<START>"
+  end_token: "<END>"
+
+  # Minimum number of occurrences required for a chord to be included
+  min_chord_frequency: 1
+
+baseline:
+  # GRU baseline model architecture
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 2
+  dropout: 0.2
+
+  # Training settings
+  batch_size: 64
+  epochs: 10
+  learning_rate: 0.001
+  max_length: 16
+  gradient_clip_norm: 1.0
+
+reward_model:
+  # Reward-model architecture
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 2
+  dropout: 0.2
+
+  # Training settings
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.001
+  max_length: 16
+  validation_fraction: 0.2
+
+rlhf:
+  # PPO training settings
+  episodes: 200
+  max_steps: 8
+  batch_size: 32
+
+  learning_rate: 0.0003
+  gamma: 0.99
+  clip_epsilon: 0.2
+  entropy_coefficient: 0.01
+  value_coefficient: 0.5
+
+generation:
+  # Default generation settings used by the Streamlit app and CLI
+  default_length: 8
+  max_length: 16
+  temperature: 1.0
+  top_k: 0
+
+midi:
+  # MIDI rendering settings
+  tempo: 100
+  beats_per_chord: 2
+  ticks_per_beat: 480
+  velocity: 80
+  program: 0
+
+evaluation:
+  # Evaluation settings for comparing baseline and RLHF models
+  num_samples: 50
+  progression_length: 8
+  temperature: 1.0
+  top_k: 0
+  seed: 42
