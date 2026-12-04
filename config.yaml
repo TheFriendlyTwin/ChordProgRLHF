@@ -1,35 +1,54 @@
 # Project configuration for Chord Progression Generation with RLHF
 #
-# This file centralises the main paths, data-processing settings, model
+# This file centralises the paths, data-processing settings, model
 # hyperparameters, RLHF settings, MIDI rendering options, and evaluation
 # settings used throughout the project.
 
 paths:
-  # Raw and processed data
-  raw_data: "data/raw/chordonomicon.csv"
-  processed_data: "data/processed/chordonomicon_clean.csv"
+  # Raw dataset
+  raw_data: "data/raw/chordonomicon/chordonomicon.csv"
+  dataset_metadata: "data/raw/chordonomicon/dataset_metadata.json"
 
-  # Train, validation, and test splits
+  # Interim cleaned dataset
+  interim_data: "data/interim/chordonomicon_clean.csv"
+
+  # Processed train, validation, and test splits
   train_data: "data/processed/train.csv"
   validation_data: "data/processed/validation.csv"
   test_data: "data/processed/test.csv"
+  preparation_report: "data/processed/preparation_report.json"
 
-  # Chord vocabulary
+  # Chord vocabulary and transition matrix
   vocabulary: "data/vocab/chord_vocabulary.json"
+  transition_matrix: "data/vocab/transition_matrix.npz"
 
-  # Model checkpoints
+  # Baseline model outputs
   baseline_checkpoint: "models/baseline/baseline_model.pt"
-  reward_model_checkpoint: "models/reward/reward_model.pt"
-  policy_checkpoint: "models/rlhf/policy_model.pt"
+  baseline_config: "models/baseline/baseline_config.json"
+  baseline_history: "models/baseline/training_history.json"
+
+  # Reward-model outputs
+  reward_model_checkpoint: "models/reward_model/reward_model.pt"
+  reward_model_config: "models/reward_model/reward_model_config.json"
+  reward_model_history: "models/reward_model/training_history.json"
+
+  # PPO / RLHF model outputs
+  ppo_policy_checkpoint: "models/ppo/ppo_policy.zip"
+  ppo_value_checkpoint: "models/ppo/ppo_value.zip"
+  ppo_config: "models/ppo/ppo_config.json"
+  ppo_training_logs: "models/ppo/training_logs"
 
   # Human feedback files
   feedback_progressions: "data/feedback/generated_progressions.csv"
   feedback_ratings: "data/feedback/user_ratings.csv"
 
   # Generated MIDI files
-  midi_output: "data/midi"
+  midi_output: "outputs/midi/generated_progressions"
+  baseline_midi_output: "outputs/midi/generated_progressions/baseline"
+  rlhf_midi_output: "outputs/midi/generated_progressions/rlhf"
 
-  # Evaluation outputs
+  # Figures and evaluation outputs
+  figures_output: "outputs/figures"
   evaluation_output: "outputs/evaluation"
 
 data:

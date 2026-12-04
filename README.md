@@ -173,16 +173,16 @@ ChordProgRLHF/
 │   │   ├── train_reward_model.py
 │   │   └── update_policy.py
 │   │
-│   ├── evaluation/
-│   │   ├── __init__.py
-│   │   ├── musical_metrics.py
-│   │   ├── evaluate_baseline.py
-│   │   ├── evaluate_rlhf.py
-│   │   └── compare_models.py
-│   │
-│   └── app/
+│   └── evaluation/
 │       ├── __init__.py
-│       └── streamlit_app.py
+│       ├── musical_metrics.py
+│       ├── evaluate_baseline.py
+│       ├── evaluate_rlhf.py
+│       └── compare_models.py
+│
+├── app/
+│   ├── __init__.py
+│   └── streamlit_app.py
 │
 ├── scripts/
 │   ├── prepare_data.py
